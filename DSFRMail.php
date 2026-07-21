@@ -131,8 +131,15 @@ class DSFRMail extends PluginBase
      */
     protected function applyDSFRTemplate($content, $subject = '')
     {
-        // URL de base du plugin pour les assets
-        $baseUrl = Yii::app()->getBaseUrl(true) . '/plugins/DSFRMail/assets/images/';
+        // URL de base absolue pour les images embarquées dans le HTML de l'email
+        // (les destinataires doivent pouvoir les charger depuis Internet).
+        // Publication via AssetManager pour rester indépendant du répertoire
+        // d'installation (plugins/, upload/plugins/, core/plugins/) — le chemin
+        // '/plugins/DSFRMail/assets/…' codé en dur échouait depuis upload/plugins/.
+        // AssetManager retourne un chemin absolu-au-root (/assets/tmp/<hash>) ;
+        // on préfixe par getHostInfo() pour obtenir une URL absolue avec schéma+host.
+        $assetsUrl = Yii::app()->getAssetManager()->publish(__DIR__ . '/assets/images');
+        $baseUrl = Yii::app()->getRequest()->getHostInfo() . $assetsUrl . '/';
 
         // Extraire le logo opérateur du contenu (tag [OPERATOR_LOGO]) pour l'afficher dans le header
         // Cela permet de configurer le logo par questionnaire via le contenu de l'email
