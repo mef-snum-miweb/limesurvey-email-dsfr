@@ -19,12 +19,28 @@ Plugin LimeSurvey pour générer des emails conformes au **Système de Design de
 
 ## Installation
 
-### Option 1 : Installation manuelle
+### Méthode 1 (recommandée) — ZIP via l'UI d'administration
 
-1. Copiez le dossier `DSFRMail` dans `/plugins/` de votre installation LimeSurvey
-2. Activez le plugin dans **Configuration > Plugins**
+Sans accès système au serveur, avec les seuls droits admin LimeSurvey :
 
-### Option 2 : Développement avec Docker
+1. Récupérer `DSFRMail.zip` depuis la [dernière release GitHub](https://github.com/mef-snum-miweb/limesurvey-email-dsfr/releases/latest).
+2. Dans l'admin : **Configuration → Plugins → Upload & install**, sélectionner le ZIP → **Installer**.
+3. Retour à la liste des plugins → **Activer** `DSFRMail`.
+
+Le plugin est déposé dans `upload/plugins/DSFRMail/`, **préservé lors des mises à jour du core LimeSurvey**.
+
+### Mises à jour via l'UI
+
+Récupérer le nouveau `DSFRMail.zip` d'une release ultérieure et re-passer par **Upload & install** : LimeSurvey détecte la version installée et propose la mise à jour (overwrite du dossier `upload/plugins/DSFRMail/`, réglages en base préservés).
+
+### Méthode 2 (accès fichier) — dépôt filesystem
+
+- **Persisté aux MàJ du core** : décompresser dans `upload/plugins/DSFRMail/` (équivalent à la méthode 1 côté résultat).
+- **Développement / Docker mount** : décompresser dans `plugins/DSFRMail/` (écrasé aux MàJ du core, à réserver au dev).
+
+S'assurer que les fichiers appartiennent à l'utilisateur du serveur web (ex. `chown -R www-data:www-data upload/plugins/DSFRMail`).
+
+### Méthode 3 — Développement avec Docker
 
 Ce plugin fait partie de la suite [limesurvey-dsfr-suite](https://github.com/mef-snum-miweb/limesurvey-dsfr-suite), qui fournit un environnement Docker complet pour le développement local et le déploiement en production.
 
